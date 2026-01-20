@@ -1,0 +1,103 @@
+/* Full screen center */
+.auth-wrapper {
+  min-height: 100vh;
+  background: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Roboto", sans-serif;
+}
+
+/* Card */
+.auth-card {
+  background: #ffffff;
+  width: 360px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Title */
+.auth-card h2 {
+  margin: 0 0 20px 0;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* Form */
+.auth-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 🔹 FormInput component support */
+.auth-card label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #334155;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #cbd5f5;
+  font-size: 14px;
+  font-family: "Roboto", sans-serif;
+  outline: none;
+}
+
+.auth-card input:focus {
+  border-color: #22c55e;
+}
+
+/* Error text from FormInput */
+.auth-card .error {
+  font-size: 12px;
+  color: #b91c1c;
+  margin-top: -10px;
+  margin-bottom: 10px;
+}
+
+/* Button */
+.auth-card button {
+  width: 100%;
+  background: #22c55e;
+  color: #ffffff;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.auth-card button:hover {
+  background: #16a34a;
+}
+
+/* Bottom text */
+.auth-card p {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* React Router Link */
+.auth-card p a {
+  color: #22c55e;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-card p a:hover {
+  text-decoration: underline;
+}

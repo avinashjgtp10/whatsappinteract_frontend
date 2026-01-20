@@ -1,0 +1,120 @@
+.campaigns-page {
+  padding: 24px;
+  background: #f9fafb;
+  min-height: 100vh;
+}
+
+/* HEADER */
+.campaigns-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: #6b7280;
+    font-size: 14px;
+  }
+}
+
+.campaigns-actions {
+  display: flex;
+  gap: 12px;
+
+  select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background: white;
+    font-size: 14px;
+  }
+}
+
+/* BUTTONS */
+.primary-btn {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.outline-btn {
+  background: white;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* EMPTY STATE */
+.campaigns-empty {
+  background: white;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+
+  .icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  p {
+    color: #6b7280;
+    margin: 8px 0 16px;
+  }
+}
+/* CREATE CAMPAIGN FORM */
+.campaign-form {
+  margin-top: 24px;
+  background: white;
+  padding: 24px;
+  max-width: 420px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.campaign-form h3 {
+  margin-bottom: 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.campaign-form label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  color: #374151;
+}
+
+.campaign-form input,
+.campaign-form select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
