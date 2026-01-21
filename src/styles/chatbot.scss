@@ -1,10 +1,16 @@
+/* ===============================
+   CHATBOT PAGE
+================================ */
 .chatbot-page {
   padding: 24px;
   background: #f9fafb;
   min-height: 100vh;
+  position: relative;
 }
 
-/* HEADER */
+/* ===============================
+   HEADER
+================================ */
 .chatbot-header {
   display: flex;
   justify-content: space-between;
@@ -15,6 +21,7 @@
     margin: 0;
     font-size: 22px;
     font-weight: 600;
+    color: #111827;
   }
 
   p {
@@ -43,14 +50,17 @@
 
 .enable-btn {
   background: #22c55e;
-  color: white;
+  color: #fff;
   border: none;
   padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
+  font-weight: 500;
 }
 
-/* STATS */
+/* ===============================
+   STATS
+================================ */
 .chatbot-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -59,7 +69,7 @@
 }
 
 .stat-card {
-  background: white;
+  background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 20px;
@@ -74,10 +84,13 @@
     margin-top: 6px;
     font-size: 26px;
     font-weight: 600;
+    color: #111827;
   }
 }
 
-/* FEATURES */
+/* ===============================
+   FEATURES
+================================ */
 .chatbot-features {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -86,20 +99,25 @@
 }
 
 .feature-card {
-  background: white;
+  background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 20px;
+  position: relative;          /* ✅ IMPORTANT */
+  user-select: none;
 
   h4 {
     margin: 0 0 4px;
     font-size: 16px;
+    font-weight: 600;
+    color: #111827;
   }
 
   p {
     margin: 0;
     font-size: 14px;
     font-weight: 600;
+    color: #374151;
   }
 
   span {
@@ -110,9 +128,30 @@
   }
 }
 
-/* CONFIGURATION */
+/* ===============================
+   CLICKABLE CARD (KEYWORD / FLOWS)
+================================ */
+.feature-card.clickable {
+  cursor: pointer;
+  pointer-events: auto;        /* ✅ FIX CLICK ISSUE */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-card.clickable:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card.clickable:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* ===============================
+   CONFIGURATION
+================================ */
 .chatbot-config {
-  background: white;
+  background: #fff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 20px;
@@ -121,11 +160,14 @@
 .config-header {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-bottom: 16px;
 
   h3 {
     margin: 0;
     font-size: 18px;
+    font-weight: 600;
+    color: #111827;
   }
 
   p {
@@ -152,13 +194,17 @@
   padding: 12px;
   border-radius: 8px;
   font-size: 14px;
+  color: #111827;
 }
 
-/* BUTTON */
+/* ===============================
+   BUTTONS
+================================ */
 .outline-btn {
-  background: white;
+  background: #fff;
   border: 1px solid #d1d5db;
   padding: 8px 14px;
   border-radius: 8px;
   cursor: pointer;
+  font-weight: 500;
 }

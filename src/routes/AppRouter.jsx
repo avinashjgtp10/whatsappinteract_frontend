@@ -7,7 +7,9 @@ import Dashboard from "../pages/Dashboard"
 import Chat from "../pages/Chat"
 import NewCampaign from "../pages/NewCampaign"
 import Templates from "../pages/Templates"
-import Chatbot from "../pages/Chatbot"   // ✅ ADD THIS
+import Chatbot from "../pages/Chatbot"
+import KeywordRules from "../pages/KeywordRules"
+import ConversationFlows from "../pages/ConversationFlows" // ✅ ADD
 
 import ProtectedRoute from "./ProtectedRoute"
 import MainLayout from "../components/MainLayout"
@@ -64,13 +66,37 @@ export default function AppRouter() {
         }
       />
 
-      {/* CHATBOT ✅ */}
+      {/* CHATBOT HOME */}
       <Route
         path="/chatbot"
         element={
           <ProtectedRoute>
             <MainLayout>
               <Chatbot />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* KEYWORD RULES */}
+      <Route
+        path="/chatbot/keywords"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <KeywordRules />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      {/* ✅ CONVERSATION FLOWS */}
+      <Route
+        path="/chatbot/flows"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <ConversationFlows />
             </MainLayout>
           </ProtectedRoute>
         }

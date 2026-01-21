@@ -1,0 +1,153 @@
+.keywords-page {
+  padding: 24px 32px;
+  background: #f8fafc;
+  min-height: 100vh;
+  margin-left: 60px;
+}
+
+/* HEADER */
+.keywords-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #64748b;
+  }
+}
+
+.add-rule-btn {
+  background: #22c55e;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* SEARCH */
+.search-input {
+  margin-top: 16px;
+  width: 320px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+/* EMPTY */
+.empty-state {
+  margin-top: 120px;
+  text-align: center;
+  color: #64748b;
+
+  .icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+  }
+}
+
+/* MODAL OVERLAY */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* MODAL */
+.modal {
+  background: white;
+  width: 420px;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+/* HEADER */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+
+  h3 {
+    margin: 0;
+    font-size: 18px;
+  }
+
+  p {
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  .close {
+    cursor: pointer;
+    font-size: 18px;
+  }
+}
+
+/* BODY */
+.modal-body {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  label {
+    font-size: 13px;
+    color: #374151;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    font-size: 14px;
+  }
+
+  textarea {
+    resize: none;
+    height: 80px;
+  }
+}
+
+/* TOGGLE */
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+/* FOOTER */
+.modal-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+
+  .cancel {
+    background: #f3f4f6;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+
+  .create {
+    background: #22c55e;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+  }
+}

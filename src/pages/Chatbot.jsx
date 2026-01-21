@@ -1,6 +1,9 @@
 import "../styles/chatbot.scss"
+import { useNavigate } from "react-router-dom"
 
 export default function Chatbot() {
+  const navigate = useNavigate()
+
   return (
     <div className="chatbot-page">
 
@@ -39,7 +42,12 @@ export default function Chatbot() {
 
       {/* FEATURES */}
       <div className="chatbot-features">
-        <div className="feature-card">
+
+        {/* Keyword Rules */}
+        <div
+          className="feature-card clickable"
+          onClick={() => navigate("/chatbot/keywords")}
+        >
           <h4>Keyword Rules</h4>
           <p>0 rules configured</p>
           <span>
@@ -47,7 +55,11 @@ export default function Chatbot() {
           </span>
         </div>
 
-        <div className="feature-card">
+        {/* Conversation Flows */}
+        <div
+          className="feature-card clickable"
+          onClick={() => navigate("/chatbot/flows")}
+        >
           <h4>Conversation Flows</h4>
           <p>0 flows created</p>
           <span>
@@ -55,13 +67,18 @@ export default function Chatbot() {
           </span>
         </div>
 
-        <div className="feature-card">
+        {/* AI Contexts */}
+        <div
+          className="feature-card clickable"
+          onClick={() => navigate("/chatbot/ai-contexts")}
+        >
           <h4>AI Contexts</h4>
           <p>0 contexts active</p>
           <span>
             Configure AI-powered responses with custom knowledge bases.
           </span>
         </div>
+
       </div>
 
       {/* CONFIGURATION */}
