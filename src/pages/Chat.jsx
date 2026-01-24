@@ -4,13 +4,26 @@ export default function Chat() {
   return (
     <div className="chat-layout">
 
-      {/* CONTACT LIST */}
+      {/* LEFT : CONTACT LIST */}
       <div className="chat-list">
-        <input className="search" placeholder="Search contacts..." />
-        <div className="empty">No contacts found</div>
+
+        {/* SEARCH */}
+        <div className="search-box">
+          <input
+            type="text"
+            placeholder="Search contacts..."
+          />
+        </div>
+
+        {/* EMPTY CONTACT STATE */}
+        <div className="empty-contacts">
+          <div className="icon">👤</div>
+          <p>No contacts found</p>
+        </div>
+
       </div>
 
-      {/* CHAT WINDOW */}
+      {/* RIGHT : CHAT WINDOW */}
       <div className="chat-window">
         <div className="empty-chat">
           <div className="icon">✈️</div>

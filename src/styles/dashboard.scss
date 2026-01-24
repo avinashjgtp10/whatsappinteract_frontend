@@ -1,45 +1,164 @@
+/* ===============================
+   DASHBOARD WRAPPER
+================================ */
 .dashboard {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  padding: 24px;
+  background: #f9fafb;
+  min-height: 100vh;
 }
 
+/* ===============================
+   STATS SECTION
+================================ */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
 
+/* ===============================
+   STAT CARD
+================================ */
 .card {
-  background: #fff;
+  background: #ffffff;
   padding: 20px;
   border-radius: 12px;
-  font-size: 14px;
+  border: 1px solid #e5e7eb;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  p {
+    margin: 0;
+    font-size: 13px;
+    color: #6b7280;
+  }
+
+  h3 {
+    margin: 4px 0 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #111827;
+  }
 }
 
+/* ===============================
+   CARD ICON
+================================ */
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+.card-icon.blue {
+  background: #e0f2fe;
+  color: #0284c7;
+}
+
+.card-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.card-icon.purple {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.card-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+/* ===============================
+   CONTENT GRID
+================================ */
 .content-grid {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 16px;
 }
 
+/* ===============================
+   BOX
+================================ */
 .box {
-  background: #fff;
+  background: #ffffff;
   padding: 20px;
   border-radius: 12px;
+  border: 1px solid #e5e7eb;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 13px;
+    color: #6b7280;
+  }
 }
 
+/* ===============================
+   QUICK ACTIONS
+================================ */
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 12px;
+  margin-top: 16px;
 }
 
 .quick-actions button {
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  background: #2563eb;
-  color: #fff;
+  padding: 14px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: #111827;
   cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+  }
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 1024px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
 }
