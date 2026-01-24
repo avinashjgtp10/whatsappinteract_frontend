@@ -5,11 +5,12 @@ import Login from "../pages/Login"
 import Register from "../pages/Register"
 import Dashboard from "../pages/Dashboard"
 import Chat from "../pages/Chat"
+import Chatbot from "../pages/Chatbot"
 import NewCampaign from "../pages/NewCampaign"
 import Templates from "../pages/Templates"
-import Chatbot from "../pages/Chatbot"
 import KeywordRules from "../pages/KeywordRules"
-import ConversationFlows from "../pages/ConversationFlows" // ✅ ADD
+import ConversationFlows from "../pages/ConversationFlows"
+import AIContexts from "../pages/AIContexts"
 
 import ProtectedRoute from "./ProtectedRoute"
 import MainLayout from "../components/MainLayout"
@@ -20,7 +21,6 @@ export default function AppRouter() {
   return (
     <Routes>
 
-      {/* ROOT */}
       <Route
         path="/"
         element={
@@ -30,19 +30,9 @@ export default function AppRouter() {
         }
       />
 
-      {/* PUBLIC */}
-      <Route
-        path="/login"
-        element={
-          isAuthenticated
-            ? <Navigate to="/dashboard" replace />
-            : <Login />
-        }
-      />
-
+      <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* DASHBOARD */}
       <Route
         path="/dashboard"
         element={
@@ -54,7 +44,6 @@ export default function AppRouter() {
         }
       />
 
-      {/* CHAT */}
       <Route
         path="/chat"
         element={
@@ -66,45 +55,8 @@ export default function AppRouter() {
         }
       />
 
-      {/* CHATBOT HOME */}
       <Route
-        path="/chatbot"
-        element={
-          <ProtectedRoute>
-            <MainLayout>
-              <Chatbot />
-            </MainLayout>
-          </ProtectedRoute>
-        }
-      />
-
-      {/* KEYWORD RULES */}
-      <Route
-        path="/chatbot/keywords"
-        element={
-          <ProtectedRoute>
-            <MainLayout>
-              <KeywordRules />
-            </MainLayout>
-          </ProtectedRoute>
-        }
-      />
-
-      {/* ✅ CONVERSATION FLOWS */}
-      <Route
-        path="/chatbot/flows"
-        element={
-          <ProtectedRoute>
-            <MainLayout>
-              <ConversationFlows />
-            </MainLayout>
-          </ProtectedRoute>
-        }
-      />
-
-      {/* CAMPAIGN */}
-      <Route
-        path="/campaign/new"
+        path="/campaigns"
         element={
           <ProtectedRoute>
             <MainLayout>
@@ -114,7 +66,6 @@ export default function AppRouter() {
         }
       />
 
-      {/* TEMPLATES */}
       <Route
         path="/templates"
         element={
@@ -126,9 +77,51 @@ export default function AppRouter() {
         }
       />
 
-      {/* FALLBACK */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route
+        path="/chatbot"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <Chatbot />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
 
+      <Route
+        path="/chatbot/keywords"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <KeywordRules />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/chatbot/flows"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <ConversationFlows />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/chatbot/ai"
+        element={
+          <ProtectedRoute>
+            <MainLayout>
+              <AIContexts />
+            </MainLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )
 }

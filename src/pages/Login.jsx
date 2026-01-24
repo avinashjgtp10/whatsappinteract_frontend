@@ -1,50 +1,57 @@
-import { useState } from "react"
-import { useDispatch } from "react-redux"
-import { useNavigate, Link } from "react-router-dom"
-import approve from "../utils/approve"
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate, Link } from "react-router-dom";
 
-import { loginSuccess } from "../redux/authSlice"
-import FormInput from "../components/FormInput"
-import "../styles/auth.scss"
+import approve from "../utils/approve";
+import { loginSuccess } from "../redux/authSlice";
+import { loginApi } from "../services/api";
+
+import FormInput from "../components/FormInput";
+import "../styles/auth.scss";
 
 export default function Login() {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  // 🔹 STATE (Parent)
-  const [email, setEmail] = useState("")
-  const [password, setPassword] = useState("")
-  const [errors, setErrors] = useState({})
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false); // 🔒 double click avoid
 
-  // 🔹 LOGIC
-  const handleLogin = (e) => {
-    e.preventDefault()   // ✅ VERY IMPORTANT
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    if (loading) return;
 
     const rules = {
       email: { required: true, email: true },
       password: { required: true, min: 6 },
-    }
+    };
 
-    // ✅ CORRECT approvejs usage
-    const result = approve.value({ email, password }, rules)
+    const result = approve.value({ email, password }, rules);
 
     if (!result.approved) {
-      setErrors(result.errors)
-      return
+      setErrors(result.errors);
+      return;
     }
 
-    setErrors({})
+    setErrors({});
+    setLoading(true);
 
-    const fakeUser = {
-      token: "demo-token",
-      user: { email },
+    try {
+      const res = await loginApi({ email, password });
+
+      // ✅ token + redux
+      localStorage.setItem("token", res.data.token);
+      dispatch(loginSuccess(res.data));
+
+      navigate("/dashboard", { replace: true });
+    } catch (err) {
+      console.error(err.response?.data || err.message);
+      alert(err.response?.data?.message || "Login failed ❌");
+    } finally {
+      setLoading(false);
     }
-
-    dispatch(loginSuccess(fakeUser))
-    localStorage.setItem("token", fakeUser.token)
-
-    navigate("/dashboard", { replace: true })
-  }
+  };
 
   return (
     <div className="auth-wrapper">
@@ -52,17 +59,15 @@ export default function Login() {
         <h2>Login</h2>
 
         <form onSubmit={handleLogin}>
-          {/* EMAIL – two way communication */}
           <FormInput
             label="Email"
             type="email"
-            value={email}                          // ⬇ parent → child
-            onChange={(e) => setEmail(e.target.value)} // ⬆ child → parent
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             placeholder="name@example.com"
             error={errors.email && errors.email[0]}
           />
 
-          {/* PASSWORD – two way communication */}
           <FormInput
             label="Password"
             type="password"
@@ -72,7 +77,9 @@ export default function Login() {
             error={errors.password && errors.password[0]}
           />
 
-          <button type="submit">Sign In</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
         </form>
 
         <p>
@@ -80,5 +87,5 @@ export default function Login() {
         </p>
       </div>
     </div>
-  )
+  );
 }

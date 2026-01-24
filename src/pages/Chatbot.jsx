@@ -67,10 +67,10 @@ export default function Chatbot() {
           </span>
         </div>
 
-        {/* AI Contexts */}
+        {/* ✅ AI Contexts */}
         <div
           className="feature-card clickable"
-          onClick={() => navigate("/chatbot/ai-contexts")}
+          onClick={() => navigate("/chatbot/ai")}
         >
           <h4>AI Contexts</h4>
           <p>0 contexts active</p>
